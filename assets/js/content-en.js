@@ -25,15 +25,18 @@ window.SITE_CONTENT.en = {
   home: {
     kicker: "Almaty · KBTU · 2024-2028",
     title: "Hi, I'm Mariya.",
+    roles: ["Computer Science student", "future Go backend developer", "guitar and vocals in free time"],
+    marquee: ["Go", "Backend", "DevOps", "Algorithms", "Guitar", "Vocals", "Books", "Nolan films", "KBTU"],
+    stats: [{ n: 3, label: "year at KBTU" }, { n: 3, label: "languages" }, { n: 6, label: "courses this term" }],
     lead: "I'm a third-year Computer Science and Software Engineering student at Kazakh-British Technical University. I like building small, useful software and checking that it really works.",
     nowTitle: "Now",
     now: [
       "Studying software engineering, computer architecture and data preparation.",
-      "Building a room-availability checker with tests as a course project.",
-      "TODO: one more line about what you are doing now (work, hobby, plan)."
+      "Building this personal website in three languages.",
+      "Getting ready to start learning algorithms in the next month and a half."
     ],
     nextTitle: "Next",
-    next: "TODO: future study or career plans in 1-2 sentences.",
+    next: "I want to become a backend developer in Go, and later probably move into DevOps.",
     languagesTitle: "Languages I speak",
     languages: [
       { name: "Kazakh", level: "native" },
@@ -71,16 +74,10 @@ window.SITE_CONTENT.en = {
     lead: "Study projects that show how I work. Only safe, public links are shown.",
     items: [
       {
-        name: "Smart Campus Room Availability Checker",
-        tags: ["JavaScript", "Node.js tests", "Playwright"],
-        text: "A small web app that tells a student whether a room is free and why. The booking rules are deterministic and covered by automated tests; I used AI agents for code review and checked every finding myself.",
-        role: "Individual course project, Software Engineering"
-      },
-      {
-        name: "Country data study",
-        tags: ["Python", "Data preparation", "Team project"],
-        text: "A team project on population, quality of life and economic indicators of countries: collecting the data, cleaning it and describing what it shows.",
-        role: "Team project, Data Collection and Preparation"
+        name: "Student Board",
+        tags: ["Web", "Vibe coding"],
+        text: "A web app where students sign in and see their grades. I built it for a web development course with an AI coding assistant (vibe coding).",
+        role: "Course project, Web development"
       },
       {
         name: "This website",
@@ -90,12 +87,17 @@ window.SITE_CONTENT.en = {
       }
     ],
     skillsTitle: "Skills",
-    skills: ["JavaScript", "HTML and CSS", "Python", "Git", "Testing (node:test, Playwright)", "Working with AI coding assistants"]
+    skills: ["JavaScript", "HTML and CSS", "Python", "Git", "Working with AI coding assistants"]
   },
   activities: {
     title: "Activities",
     hobbiesTitle: "Hobbies and interests",
-    hobbies: ["TODO: hobby 1", "TODO: hobby 2", "TODO: hobby 3"],
+    hobbies: [
+      { icon: "guitar", text: "Playing the guitar" },
+      { icon: "book", text: "Reading books" },
+      { icon: "vocal", text: "Singing (vocals)" },
+      { icon: "film", text: "Films, especially Christopher Nolan's. My favourite is Inception." }
+    ],
     achievementsTitle: "Achievements",
     achievements: ["TODO: achievement, competition or certificate (or remove this block)"],
     extraTitle: "Extracurricular",
