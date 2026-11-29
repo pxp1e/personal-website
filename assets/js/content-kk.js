@@ -55,7 +55,7 @@ window.SITE_CONTENT.kk = {
       years: "2024 - 2028 (күтілуде)"
     },
     schoolTitle: "Мектеп",
-    school: { name: "TODO: мектептің атауы", place: "TODO: қала", years: "TODO: жылдар" },
+    school: { name: "Дарынды балаларға арналған №4 «Дарын» мектебі", place: "Қызылорда", years: "2024 жылы бітірдім" },
     coursesTitle: "Пәндер",
     coursesNote: "Осы семестрдегі пәндер (2026 жылдың күзі). Бағалар жарияланбайды.",
     courses: [
@@ -67,7 +67,13 @@ window.SITE_CONTENT.kk = {
       { name: "Философия", text: "Классикалық философия, оның ішінде өнер философиясы, топтық презентациялармен." }
     ],
     completedTitle: "Бұрын өткен пәндер",
-    completed: "TODO: бірінші және екінші курстағы 3-5 пән."
+    completed: [
+      { name: "Programming Principles 1 (C++)", text: "C++ тіліндегі бағдарламалау негіздері: айнымалылар, циклдер, функциялар және массивтер." },
+      { name: "Web Development", text: "HTML, JavaScript және Django арқылы веб-беттер мен қосымшалар жасау." },
+      { name: "Algorithms and Data Structures", text: "Негізгі деректер құрылымдары мен алгоритмдер, олардың күрделілігін бағалау." },
+      { name: "Объектіге бағытталған бағдарламалау", text: "Кластар, объектілер, мұрагерлік және бағдарламаны объектілерден құрастыру." },
+      { name: "Деректер қоры", text: "Реляциялық деректер қорлары, кестелер, кілттер және SQL сұраныстары." }
+    ]
   },
   projects: {
     title: "Жобалар",
@@ -75,9 +81,9 @@ window.SITE_CONTENT.kk = {
     items: [
       {
         name: "Student Board",
-        tags: ["Web", "Vibe coding"],
-        text: "Студенттер жүйеге кіріп, өз бағаларын көретін веб-қосымша. Веб-әзірлеу курсы үшін AI көмекшісімен (vibe coding) жасадым.",
-        role: "Оқу жобасы, веб-әзірлеу"
+        tags: ["JavaScript", "HTML", "Django"],
+        text: "Студенттер жүйеге кіріп, өз бағаларын көретін веб-қосымша. Web Development курсы үшін JavaScript, HTML және Django арқылы AI көмекшісімен жасадым.",
+        role: "Оқу жобасы, Web Development"
       },
       {
         name: "«Komektez»",
@@ -99,7 +105,7 @@ window.SITE_CONTENT.kk = {
       }
     ],
     skillsTitle: "Дағдылар",
-    skills: ["JavaScript", "HTML және CSS", "Python", "Git", "AI код көмекшілерімен жұмыс"]
+    skills: ["JavaScript", "HTML және CSS", "C++", "Python", "Django", "SQL", "Git", "AI код көмекшілерімен жұмыс"]
   },
   activities: {
     title: "Қызығушылықтар",
@@ -123,7 +129,7 @@ window.SITE_CONTENT.kk = {
     title: "Байланыс",
     lead: "Маған электрондық пошта арқылы жазған ең оңай. Төмендегі форма ештеңе жібермейді және сақтамайды: ол тек сіздің пошта қолданбаңызды дайын хатпен ашады.",
     emailLabel: "Пошта",
-    email: "TODO: байланыс поштасы",
+    email: "ganibek.mariya@gmail.com",
     linksTitle: "Кәсіби сілтемелер",
     links: [],
     form: {

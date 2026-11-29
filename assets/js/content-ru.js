@@ -55,7 +55,7 @@ window.SITE_CONTENT.ru = {
       years: "2024 - 2028 (ожидается)"
     },
     schoolTitle: "Школа",
-    school: { name: "TODO: название школы", place: "TODO: город", years: "TODO: годы" },
+    school: { name: "Школа №4 «Дарын» для одарённых детей", place: "Кызылорда", years: "Окончила в 2024 году" },
     coursesTitle: "Предметы",
     coursesNote: "Предметы этого семестра (осень 2026). Оценки не публикуются.",
     courses: [
@@ -67,7 +67,13 @@ window.SITE_CONTENT.ru = {
       { name: "Философия", text: "Классическая философия, в том числе философия искусства, в групповых презентациях." }
     ],
     completedTitle: "Пройдено раньше",
-    completed: "TODO: 3-5 предметов с первого и второго курса."
+    completed: [
+      { name: "Programming Principles 1 (C++)", text: "Основы программирования на C++: переменные, циклы, функции и массивы." },
+      { name: "Web Development", text: "Создание веб-страниц и приложений на HTML, JavaScript и Django." },
+      { name: "Algorithms and Data Structures", text: "Основные структуры данных и алгоритмы, оценка их сложности." },
+      { name: "Объектно-ориентированное программирование", text: "Классы, объекты, наследование и проектирование программ из объектов." },
+      { name: "Базы данных", text: "Реляционные базы данных, таблицы, ключи и SQL-запросы." }
+    ]
   },
   projects: {
     title: "Проекты",
@@ -75,9 +81,9 @@ window.SITE_CONTENT.ru = {
     items: [
       {
         name: "Student Board",
-        tags: ["Web", "Vibe coding"],
-        text: "Веб-приложение, где студенты входят в систему и смотрят свои оценки. Делала для курса по веб-разработке с AI-ассистентом (vibe coding).",
-        role: "Учебный проект, веб-разработка"
+        tags: ["JavaScript", "HTML", "Django"],
+        text: "Веб-приложение, где студенты входят в систему и смотрят свои оценки. Сделано для курса Web Development на JavaScript, HTML и Django с помощью AI-ассистента.",
+        role: "Учебный проект, Web Development"
       },
       {
         name: "«Komektez»",
@@ -99,7 +105,7 @@ window.SITE_CONTENT.ru = {
       }
     ],
     skillsTitle: "Навыки",
-    skills: ["JavaScript", "HTML и CSS", "Python", "Git", "Работа с AI-ассистентами для кода"]
+    skills: ["JavaScript", "HTML и CSS", "C++", "Python", "Django", "SQL", "Git", "Работа с AI-ассистентами для кода"]
   },
   activities: {
     title: "Увлечения",
@@ -123,7 +129,7 @@ window.SITE_CONTENT.ru = {
     title: "Контакты",
     lead: "Проще всего написать мне на почту. Форма ниже ничего не отправляет и не хранит: она только открывает ваш почтовый клиент с готовым письмом.",
     emailLabel: "Почта",
-    email: "TODO: почта для связи",
+    email: "ganibek.mariya@gmail.com",
     linksTitle: "Профессиональные ссылки",
     links: [],
     form: {

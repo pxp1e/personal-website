@@ -55,7 +55,7 @@ window.SITE_CONTENT.en = {
       years: "2024 - 2028 (expected)"
     },
     schoolTitle: "High school",
-    school: { name: "TODO: school name", place: "TODO: city", years: "TODO: years" },
+    school: { name: "School No. 4 «Daryn» for gifted children", place: "Kyzylorda", years: "Graduated in 2024" },
     coursesTitle: "Courses",
     coursesNote: "Courses I take this semester (autumn 2026). Grades are not published.",
     courses: [
@@ -67,7 +67,13 @@ window.SITE_CONTENT.en = {
       { name: "Philosophy", text: "Classical philosophy, including the philosophy of art, in group presentations." }
     ],
     completedTitle: "Completed earlier",
-    completed: "TODO: 3-5 completed courses from your first and second year."
+    completed: [
+      { name: "Programming Principles 1 (C++)", text: "Basics of programming in C++: variables, loops, functions and arrays." },
+      { name: "Web Development", text: "Building web pages and apps with HTML, JavaScript and Django." },
+      { name: "Algorithms and Data Structures", text: "Common data structures and algorithms, and how to estimate their cost." },
+      { name: "Object-Oriented Programming", text: "Classes, objects, inheritance and designing programs from objects." },
+      { name: "Databases", text: "Relational databases, tables, keys and SQL queries." }
+    ]
   },
   projects: {
     title: "Projects",
@@ -75,9 +81,9 @@ window.SITE_CONTENT.en = {
     items: [
       {
         name: "Student Board",
-        tags: ["Web", "Vibe coding"],
-        text: "A web app where students sign in and see their grades. I built it for a web development course with an AI coding assistant (vibe coding).",
-        role: "Course project, Web development"
+        tags: ["JavaScript", "HTML", "Django"],
+        text: "A web app where students sign in and see their grades. Built for the Web Development course with JavaScript, HTML and Django, using an AI coding assistant.",
+        role: "Course project, Web Development"
       },
       {
         name: "«Komektez»",
@@ -99,7 +105,7 @@ window.SITE_CONTENT.en = {
       }
     ],
     skillsTitle: "Skills",
-    skills: ["JavaScript", "HTML and CSS", "Python", "Git", "Working with AI coding assistants"]
+    skills: ["JavaScript", "HTML and CSS", "C++", "Python", "Django", "SQL", "Git", "Working with AI coding assistants"]
   },
   activities: {
     title: "Activities",
@@ -123,7 +129,7 @@ window.SITE_CONTENT.en = {
     title: "Contact",
     lead: "The easiest way to reach me is by e-mail. The form below does not send or store anything: it only opens your own e-mail app with the message filled in.",
     emailLabel: "E-mail",
-    email: "TODO: contact e-mail",
+    email: "ganibek.mariya@gmail.com",
     linksTitle: "Professional links",
     links: [],
     form: {

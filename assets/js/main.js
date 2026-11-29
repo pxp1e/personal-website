@@ -116,7 +116,9 @@
         '<section class="reveal"><h2>' + esc(e.coursesTitle) + '</h2><p class="muted">' + esc(e.coursesNote) + '</p><div class="cards">' +
         e.courses.map(function (x, k) { return '<article class="card reveal" style="--d:' + (k % 3 * 80) + 'ms"><p class="num">' + String(k + 1).padStart(2, "0") + "</p><h3>" + t(x.name, c) + "</h3><p>" + t(x.text, c) + "</p></article>"; }).join("") +
         "</div></section>" +
-        '<section class="block reveal"><h2>' + esc(e.completedTitle) + "</h2><p>" + t(e.completed, c) + "</p></section>";
+        '<section class="reveal"><h2>' + esc(e.completedTitle) + '</h2><div class="cards">' +
+        e.completed.map(function (x, k) { return '<article class="card reveal" style="--d:' + (k % 3 * 80) + 'ms"><p class="num">' + String(k + 1).padStart(2, "0") + "</p><h3>" + t(x.name, c) + "</h3><p>" + t(x.text, c) + "</p></article>"; }).join("") +
+        "</div></section>";
     },
     projects: function (c) {
       var p = c.projects;
