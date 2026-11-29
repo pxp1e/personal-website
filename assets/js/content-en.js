@@ -80,7 +80,7 @@ window.SITE_CONTENT.en = {
         role: "Course project, Web development"
       },
       {
-        name: "«Көмектес»",
+        name: "«Komektez»",
         tags: ["Social project", "Education"],
         text: "A school social project that teaches elderly people to use the internet. It received a prize from the Nazarbayev Fund at Inofest.",
         role: "School project, 10th grade"
@@ -112,12 +112,12 @@ window.SITE_CONTENT.en = {
     ],
     achievementsTitle: "Achievements",
     achievements: [
-      { when: "10th grade", title: "Inofest: prize from the Nazarbayev Fund", text: "For «Көмектес» (\"Help\"), a project that teaches elderly people how to use the internet." },
+      { when: "10th grade", title: "Inofest: prize from the Nazarbayev Fund", text: "For «Komektez», a project that teaches elderly people how to use the internet." },
       { when: "11th grade", title: "Hackathon: 3rd place and a 100,000 tenge prize", text: "With my team we built an educational project for children." },
       { when: "2024", title: "Admitted to KBTU", text: "Started studying Computer Science and Software Engineering, the major I wanted." }
     ],
     extraTitle: "Extracurricular",
-    extra: ["Social project «Көмектес»: helped elderly people learn the internet (school)", "Team hackathon project for children's education (school)"]
+    extra: ["Social project «Komektez»: helped elderly people learn the internet (school)", "Team hackathon project for children's education (school)"]
   },
   contact: {
     title: "Contact",
