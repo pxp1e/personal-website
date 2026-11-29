@@ -80,6 +80,18 @@ window.SITE_CONTENT.en = {
         role: "Course project, Web development"
       },
       {
+        name: "«Көмектес»",
+        tags: ["Social project", "Education"],
+        text: "A school social project that teaches elderly people to use the internet. It received a prize from the Nazarbayev Fund at Inofest.",
+        role: "School project, 10th grade"
+      },
+      {
+        name: "Hackathon project for children",
+        tags: ["Hackathon", "Teamwork"],
+        text: "An educational project for children that our team built at a hackathon and won 3rd place with.",
+        role: "Team project, 11th grade"
+      },
+      {
         name: "This website",
         tags: ["HTML", "CSS", "JavaScript", "3 languages"],
         text: "Built through a documented vibe-coding process: requirements, design, AI-assisted code, testing and launch.",
@@ -99,9 +111,13 @@ window.SITE_CONTENT.en = {
       { icon: "film", text: "Films, especially Christopher Nolan's. My favourite is Inception." }
     ],
     achievementsTitle: "Achievements",
-    achievements: ["TODO: achievement, competition or certificate (or remove this block)"],
+    achievements: [
+      { when: "10th grade", title: "Inofest: prize from the Nazarbayev Fund", text: "For «Көмектес» (\"Help\"), a project that teaches elderly people how to use the internet." },
+      { when: "11th grade", title: "Hackathon: 3rd place and a 100,000 tenge prize", text: "With my team we built an educational project for children." },
+      { when: "2024", title: "Admitted to KBTU", text: "Started studying Computer Science and Software Engineering, the major I wanted." }
+    ],
     extraTitle: "Extracurricular",
-    extra: ["TODO: clubs, volunteering or programs you want to show"]
+    extra: ["Social project «Көмектес»: helped elderly people learn the internet (school)", "Team hackathon project for children's education (school)"]
   },
   contact: {
     title: "Contact",

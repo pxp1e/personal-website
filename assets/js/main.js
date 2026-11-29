@@ -134,10 +134,12 @@
         '<div class="hobbies">' + a.hobbies.map(function (x, k) {
           return '<article class="hobby reveal" style="--d:' + (k * 90) + 'ms">' + (ICONS[x.icon] || "") + "<p>" + t(x.text, c) + "</p></article>";
         }).join("") + "</div>" +
-        '<div class="grid-2">' +
-        '<section class="block reveal"><h2>' + esc(a.achievementsTitle) + "</h2>" + list(a.achievements, c, "dash") + "</section>" +
-        '<section class="block reveal" style="--d:90ms"><h2>' + esc(a.extraTitle) + "</h2>" + list(a.extra, c, "dash") + "</section>" +
-        "</div>";
+        '<p class="section-label reveal">' + esc(a.achievementsTitle) + "</p>" +
+        '<ol class="timeline">' + a.achievements.map(function (x, k) {
+          return '<li class="tl-item reveal" style="--d:' + (k * 120) + 'ms"><span class="tl-dot" aria-hidden="true"></span><p class="tl-when">' + t(x.when, c) +
+            '</p><h3>' + t(x.title, c) + "</h3><p>" + t(x.text, c) + "</p></li>";
+        }).join("") + "</ol>" +
+        '<section class="block reveal"><h2>' + esc(a.extraTitle) + "</h2>" + list(a.extra, c, "dash") + "</section>";
     },
     contact: function (c) {
       var k = c.contact, f = k.form;
