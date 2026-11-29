@@ -1,0 +1,132 @@
+// English content. Strings that start with "TODO" are not filled yet and are highlighted on the page.
+window.SITE_CONTENT = window.SITE_CONTENT || {};
+window.SITE_CONTENT.en = {
+  meta: {
+    langName: "English",
+    siteName: "Mariya Ganibek",
+    pages: {
+      home: { title: "Mariya Ganibek - Computer Science student at KBTU", description: "Personal website of Mariya Ganibek, Computer Science and Software Engineering student at KBTU, Almaty." },
+      education: { title: "Education - Mariya Ganibek", description: "Education of Mariya Ganibek: KBTU, major and school." },
+      projects: { title: "Projects - Mariya Ganibek", description: "Selected study projects and skills of Mariya Ganibek." },
+      activities: { title: "Activities - Mariya Ganibek", description: "Hobbies, achievements and extracurricular activities of Mariya Ganibek." },
+      contact: { title: "Contact - Mariya Ganibek", description: "How to contact Mariya Ganibek, and the privacy statement of this website." },
+      notFound: { title: "Page not found - Mariya Ganibek", description: "This page does not exist." }
+    }
+  },
+  ui: {
+    skip: "Skip to content",
+    nav: { home: "Home", education: "Education", projects: "Projects", activities: "Activities", contact: "Contact" },
+    langLabel: "Language",
+    menu: "Menu",
+    footer: "Made by Mariya Ganibek with an AI coding assistant. No cookies, no tracking.",
+    privacyLink: "Privacy",
+    todo: "to fill in"
+  },
+  home: {
+    kicker: "Almaty · KBTU · 2024-2028",
+    title: "Hi, I'm Mariya.",
+    lead: "I'm a third-year Computer Science and Software Engineering student at Kazakh-British Technical University. I like building small, useful software and checking that it really works.",
+    nowTitle: "Now",
+    now: [
+      "Studying software engineering, computer architecture and data preparation.",
+      "Building a room-availability checker with tests as a course project.",
+      "TODO: one more line about what you are doing now (work, hobby, plan)."
+    ],
+    nextTitle: "Next",
+    next: "TODO: future study or career plans in 1-2 sentences.",
+    languagesTitle: "Languages I speak",
+    languages: [
+      { name: "Kazakh", level: "native" },
+      { name: "Russian", level: "C1" },
+      { name: "English", level: "B1+" }
+    ],
+    cta: "See my projects"
+  },
+  education: {
+    title: "Education",
+    uniTitle: "University",
+    uni: {
+      name: "Kazakh-British Technical University (KBTU)",
+      unit: "School of Information Technology and Engineering",
+      major: "Computer Science and Software Engineering (Bachelor)",
+      years: "2024 - 2028 (expected)"
+    },
+    schoolTitle: "High school",
+    school: { name: "TODO: school name", place: "TODO: city", years: "TODO: years" },
+    coursesTitle: "Courses",
+    coursesNote: "Courses I take this semester (autumn 2026). Grades are not published.",
+    courses: [
+      { name: "Software Engineering", text: "Requirements, design, testing and AI-assisted development on a semester-long practice project." },
+      { name: "Computer Architecture", text: "How processors, memory and instructions work below the programming language." },
+      { name: "Data Collection and Preparation", text: "Collecting, cleaning and preparing real data sets in notebooks, with written reports." },
+      { name: "Differential Equations", text: "Solving ordinary differential equations with standard analytical methods." },
+      { name: "Fundamentals of Electrical Engineering I", text: "Circuit analysis and lab work with Multisim and LTspice simulations." },
+      { name: "Philosophy", text: "Classical philosophy, including the philosophy of art, in group presentations." }
+    ],
+    completedTitle: "Completed earlier",
+    completed: "TODO: 3-5 completed courses from your first and second year."
+  },
+  projects: {
+    title: "Projects",
+    lead: "Study projects that show how I work. Only safe, public links are shown.",
+    items: [
+      {
+        name: "Smart Campus Room Availability Checker",
+        tags: ["JavaScript", "Node.js tests", "Playwright"],
+        text: "A small web app that tells a student whether a room is free and why. The booking rules are deterministic and covered by automated tests; I used AI agents for code review and checked every finding myself.",
+        role: "Individual course project, Software Engineering"
+      },
+      {
+        name: "Country data study",
+        tags: ["Python", "Data preparation", "Team project"],
+        text: "A team project on population, quality of life and economic indicators of countries: collecting the data, cleaning it and describing what it shows.",
+        role: "Team project, Data Collection and Preparation"
+      },
+      {
+        name: "This website",
+        tags: ["HTML", "CSS", "JavaScript", "3 languages"],
+        text: "Built through a documented vibe-coding process: requirements, design, AI-assisted code, testing and launch.",
+        role: "Individual study (TSIS 1)"
+      }
+    ],
+    skillsTitle: "Skills",
+    skills: ["JavaScript", "HTML and CSS", "Python", "Git", "Testing (node:test, Playwright)", "Working with AI coding assistants"]
+  },
+  activities: {
+    title: "Activities",
+    hobbiesTitle: "Hobbies and interests",
+    hobbies: ["TODO: hobby 1", "TODO: hobby 2", "TODO: hobby 3"],
+    achievementsTitle: "Achievements",
+    achievements: ["TODO: achievement, competition or certificate (or remove this block)"],
+    extraTitle: "Extracurricular",
+    extra: ["TODO: clubs, volunteering or programs you want to show"]
+  },
+  contact: {
+    title: "Contact",
+    lead: "The easiest way to reach me is by e-mail. The form below does not send or store anything: it only opens your own e-mail app with the message filled in.",
+    emailLabel: "E-mail",
+    email: "TODO: contact e-mail",
+    linksTitle: "Professional links",
+    links: [],
+    form: {
+      title: "Write a message",
+      name: "Your name",
+      email: "Your e-mail",
+      message: "Message",
+      submit: "Open in my e-mail app",
+      errName: "Please enter your name (at least 2 characters).",
+      errEmail: "Please enter a valid e-mail address.",
+      errMessage: "Please write a message of at least 10 characters.",
+      errTooLong: "The message is too long (maximum 1000 characters).",
+      ok: "Your e-mail app should open now. If it does not, write to the address above."
+    },
+    privacyTitle: "Privacy statement",
+    privacy: [
+      "This website has no cookies, analytics or trackers.",
+      "The contact form does not send data to any server. Your message goes only through your own e-mail app.",
+      "Only your language choice is saved in your browser so the site remembers it.",
+      "I do not publish my phone number, address, grades or documents here."
+    ]
+  },
+  notFound: { title: "Page not found", text: "This page does not exist or was moved.", back: "Back to home" }
+};
