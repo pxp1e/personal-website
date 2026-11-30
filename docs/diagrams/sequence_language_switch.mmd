@@ -1,0 +1,25 @@
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser
+  participant S as InfinityFree server
+  participant M as main.js
+  participant C as content-kk/ru/en.js
+  participant LS as localStorage
+  V->>B: open /education.html
+  B->>S: GET /education.html (HTTPS)
+  S-->>B: HTML shell + CSS + JS files
+  B->>M: run main.js
+  M->>M: pickLang() checks ?lang= param
+  M->>LS: get site-lang
+  LS-->>M: saved value or nothing
+  M->>M: else navigator.language or "en"
+  M->>C: read SITE_CONTENT[lang]
+  M->>B: render header + page + footer and set html lang + title + meta description
+  V->>B: click "KK"
+  B->>M: click on .lang-btn
+  M->>LS: set site-lang to kk
+  M->>B: history.replaceState(?lang=kk), render again and focus KK button
+  V->>B: click "Projects"
+  B->>S: GET /projects.html?lang=kk
+  S-->>B: HTML shell
+  B->>M: run main.js, pickLang() returns kk

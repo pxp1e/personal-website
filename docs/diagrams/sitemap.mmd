@@ -1,0 +1,14 @@
+flowchart TD
+  H["Home<br/>index.html<br/>intro, roles, now, next, languages"]
+  E["Education<br/>education.html<br/>KBTU, major, school, courses"]
+  P["Projects<br/>projects.html<br/>projects, skills"]
+  A["Activities<br/>activities.html<br/>hobbies, achievements, extracurricular"]
+  C["Contact<br/>contact.html<br/>e-mail, form, privacy statement"]
+  N["404<br/>404.html"]
+  H --- E
+  H --- P
+  H --- A
+  H --- C
+  N -. back home .-> H
+  L(["Language switch KK / RU / EN<br/>on every page, ?lang= + localStorage"])
+  L -.-> H

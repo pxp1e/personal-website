@@ -16,11 +16,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function isTodo(s) { return typeof s === "string" && s.indexOf("TODO") === 0; }
-  function t(s, c) {
-    if (isTodo(s)) return '<span class="todo" title="' + esc(c.ui.todo) + '">' + esc(s.replace(/^TODO:\s*/, "")) + "</span>";
-    return esc(s);
-  }
+  function t(s) { return esc(s); }
   function storageGet() { try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; } }
   function motionOff() { try { return localStorage.getItem("site-motion") === "off"; } catch (e) { return false; } }
   function storageSet(v) { try { localStorage.setItem(STORE_KEY, v); } catch (e) {} }
@@ -141,7 +137,7 @@
     },
     contact: function (c) {
       var k = c.contact, f = k.form;
-      var email = isTodo(k.email) ? t(k.email, c) : '<a href="mailto:' + esc(k.email) + '">' + esc(k.email) + "</a>";
+      var email = '<a href="mailto:' + esc(k.email) + '">' + esc(k.email) + "</a>";
       var links = k.links.length ? '<h2>' + esc(k.linksTitle) + '</h2><ul class="plain">' + k.links.map(function (l) {
         return '<li><a href="' + esc(l.url) + '" rel="noopener noreferrer" target="_blank">' + esc(l.label) + "</a></li>";
       }).join("") + "</ul>" : "";
@@ -195,7 +191,7 @@
       var firstBad = form.querySelector('[aria-invalid="true"]');
       if (firstBad) { status.textContent = ""; firstBad.focus(); return; }
       status.textContent = c.contact.form.ok;
-      var to = isTodo(c.contact.email) ? "" : c.contact.email;
+      var to = c.contact.email;
       var body = v.message.trim() + "\n\n" + v.name.trim() + " <" + v.email.trim() + ">";
       location.href = "mailto:" + encodeURIComponent(to) + "?subject=" + encodeURIComponent("Website: " + v.name.trim()) + "&body=" + encodeURIComponent(body);
     });

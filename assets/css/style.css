@@ -9,7 +9,6 @@
   --accent: #c8f04a;
   --accent-2: #8f7cff;
   --accent-ink: #0d0d0f;
-  --todo: rgba(200, 240, 74, .14);
   --radius: 16px;
   --max: 1080px;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
@@ -136,7 +135,6 @@ ul.tags li:hover { border-color: var(--accent); color: var(--accent); }
 .lang-row:last-child { border-bottom: 0; }
 .lang-row .lvl { font: 13px var(--mono); color: var(--accent); }
 
-.todo { background: var(--todo); outline: 1px dashed var(--accent); border-radius: 6px; padding: 0 5px; color: var(--ink); }
 
 .hobbies { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 20px 0 28px; }
 .hobby { min-height: 190px; display: flex; flex-direction: column; justify-content: space-between; }

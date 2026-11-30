@@ -1,0 +1,16 @@
+flowchart TB
+  Pages["HTML shells (6)<br/>index, education, projects,<br/>activities, contact, 404<br/>body data-page + div#app + noscript"]
+  CSS["assets/css/style.css<br/>layout, theme, animations,<br/>reduced motion, .motion-off"]
+  MAIN["assets/js/main.js<br/>pickLang, header, footer, render.*,<br/>esc, validateContact, effects"]
+  CONT["assets/js/content-kk.js<br/>assets/js/content-ru.js<br/>assets/js/content-en.js<br/>window.SITE_CONTENT"]
+  HT[".htaccess<br/>UTF-8, ErrorDocument 404"]
+  LSt[("Browser localStorage<br/>site-lang, site-motion")]
+  Mail["Visitor's e-mail app<br/>(mailto: link)"]
+  Pages -->|link| CSS
+  Pages -->|script| CONT
+  Pages -->|script| MAIN
+  MAIN -->|reads texts| CONT
+  MAIN -->|renders into div#app| Pages
+  MAIN <-->|get / set| LSt
+  MAIN -->|opens| Mail
+  HT -.->|unknown URL| Pages

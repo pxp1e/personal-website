@@ -20,8 +20,7 @@ window.SITE_CONTENT.en = {
     footer: "Made by Mariya Ganibek with an AI coding assistant. No analytics, no tracking.",
     privacyLink: "Privacy",
     pauseMotion: "Pause animations",
-    playMotion: "Play animations",
-    todo: "to fill in"
+    playMotion: "Play animations"
   },
   home: {
     kicker: "Almaty · KBTU · 2024-2028",

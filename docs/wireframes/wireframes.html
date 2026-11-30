@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Wireframes</title><style>
+body{margin:0;font:14px/1.3 "Courier New",monospace;color:#222;background:#fff}
+.f{padding:16px;border:2px solid #222;margin:12px;box-sizing:border-box}
+.row{display:flex;gap:10px;align-items:center}
+.b{border:1.5px solid #555;padding:8px;box-sizing:border-box;background:#f2f2f2}
+.x{background:repeating-linear-gradient(45deg,#f2f2f2 0 8px,#e2e2e2 8px 16px)}
+.s{font-size:11px;color:#666}
+h1{font-size:26px;margin:6px 0}h2{font-size:15px;margin:4px 0}
+.g{display:grid;gap:10px}.mt{margin-top:10px}.grow{flex:1}
+</style></head><body>
+<div id="home-d" class="f" style="width:1280px">
+ <div class="row b"><b>• Mariya Ganibek</b><span class="grow"></span><span>Home | Education | Projects | Activities | Contact</span><span class="b">KK</span><span class="b">RU</span><span class="b">EN</span></div>
+ <div class="row mt" style="align-items:stretch">
+  <div class="grow b" style="padding:24px"><div class="s">kicker: city · university · years</div><h1>Hi, I'm Mariya.</h1><div>typed role line ▌</div><div class="b mt" style="height:60px">lead paragraph (2-3 lines)</div><div class="row mt"><span class="b">[ See my projects ]</span></div></div>
+  <div class="b x" style="width:300px">animated orb / grid (decorative, aria-hidden)</div>
+ </div>
+ <div class="g mt" style="grid-template-columns:repeat(3,1fr)"><div class="b">[ 3 ] year at KBTU</div><div class="b">[ 3 ] languages</div><div class="b">[ n ] courses this term</div></div>
+ <div class="b mt x" style="height:34px">marquee: Go · Backend · DevOps · Guitar · ...</div>
+ <div class="g mt" style="grid-template-columns:repeat(3,1fr)"><div class="b" style="height:90px">Now (3 bullets)</div><div class="b" style="height:90px">Next (plans)</div><div class="b" style="height:90px">Languages I speak</div></div>
+ <div class="row b mt"><span>footer: made by ... no analytics</span><span class="grow"></span><span class="b">Pause animations</span><span>Privacy</span></div>
+</div>
+<div id="act-d" class="f" style="width:1280px">
+ <div class="row b"><b>• Mariya Ganibek</b><span class="grow"></span><span>Home | Education | Projects | <u>Activities</u> | Contact</span><span class="b">KK</span><span class="b">RU</span><span class="b">EN</span></div>
+ <h1>Activities</h1><h2>Hobbies and interests</h2>
+ <div class="g" style="grid-template-columns:repeat(4,1fr)"><div class="b" style="height:110px">[icon guitar]<br>text</div><div class="b" style="height:110px">[icon book]<br>text</div><div class="b" style="height:110px">[icon mic]<br>text</div><div class="b" style="height:110px">[icon film]<br>text</div></div>
+ <h2 class="mt">Achievements</h2>
+ <div class="b" style="border-left:6px solid #555"><div>● when / title / text</div><div class="mt">● when / title / text</div><div class="mt">● when / title / text</div></div>
+ <h2 class="mt">Extracurricular</h2><div class="b">list</div>
+ <div class="row b mt"><span>footer</span><span class="grow"></span><span class="b">Pause animations</span><span>Privacy</span></div>
+</div>
+<div class="row" style="align-items:flex-start">
+<div id="home-m" class="f" style="width:390px">
+ <div class="row b"><b>• Mariya</b><span class="grow"></span><span class="b">Menu ☰</span></div>
+ <div class="row b"><span class="b">KK</span><span class="b">RU</span><span class="b">EN</span></div>
+ <div class="s mt">kicker</div><h1>Hi, I'm Mariya.</h1><div>typed role ▌</div>
+ <div class="b mt" style="height:80px">lead paragraph</div>
+ <div class="b mt">[ See my projects ]</div>
+ <div class="g mt"><div class="b">[3] year</div><div class="b">[3] languages</div><div class="b">[n] courses</div></div>
+ <div class="b mt x" style="height:30px">marquee</div>
+ <div class="b mt" style="height:70px">Now</div><div class="b mt" style="height:50px">Next</div><div class="b mt" style="height:50px">Languages</div>
+ <div class="b mt">footer + Pause + Privacy</div>
+</div>
+<div id="menu-m" class="f" style="width:390px">
+ <div class="row b"><b>• Mariya</b><span class="grow"></span><span class="b">Menu ✕</span></div>
+ <div class="b">Home<br>Education<br>Projects<br>Activities<br>Contact</div>
+ <div class="row b"><span class="b">KK</span><span class="b">RU</span><span class="b">EN</span></div>
+ <div class="s mt">(menu open, aria-expanded=true)</div>
+ <h1 class="mt">Contact</h1><div class="b">e-mail link</div>
+ <div class="b mt">Name [________]</div><div class="b mt">E-mail [________]</div><div class="b mt" style="height:70px">Message [________]</div>
+ <div class="s">error text under field</div><div class="b mt">[ Open in my e-mail app ]</div>
+ <div class="b mt" style="height:60px">Privacy statement (4 bullets)</div>
+</div></div>
+</body></html>
