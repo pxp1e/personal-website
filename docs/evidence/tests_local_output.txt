@@ -1,0 +1,17 @@
+T01 PASS  Navigation: 5 nav links on every page, current page marked  |  pages checked 5, problems none, console errors 0
+T02 PASS  Language switcher works on every main page (html lang + pressed state)  |  15 switches, failures none
+T03 PASS  Language choice is kept between pages and on a plain URL (localStorage)  |  after nav: kk, after plain URL: kk
+T04 PASS  Page title and meta description translated for each language  |  {"kk": "Қызығушылықтар - Мария Ганибек", "ru": "Увлечения - Мария Ганибек", "en": "Activities - Mariya Ganibek"}
+T05 PASS  Responsive: no horizontal scroll at 360, 390, 768, 1280, 1920 px  |  25 page/width combinations, overflow none
+T06 PASS  Mobile menu opens and closes, aria-expanded updates  |  closed True, opens True, closes again True
+T07 PASS  Links and assets: every internal link and asset returns 200, e-mail link present  |  8 unique links + 6 assets, broken none, mailto ['mailto:ganibek.mariya@gmail.com']
+T08 PASS  Form validation: 3 error messages in each language, focus moves to first invalid field  |  {"kk": "Атыңызды енгізіңіз (кемінде 2 таңба).", "ru": "Введите имя (не меньше 2 символов).", "en": "Please enter your name (at least 2 characters)."}
+T09 PASS  Form: >1000 characters blocked (maxlength + validator); valid input shows a status message and sends nothing to a server  |  field keeps 1000 of 1001 chars, validator on 1001: errTooLong, success status: 'Your e-mail app should open now. If it does n', POST requests: 0
+T10 PASS  Keyboard and semantics: skip link is first, jumps to main; one h1 per page; decorative SVG hidden  |  first Tab -> .skip, Enter -> #main, one h1 per page True
+T11 PASS  Error handling: unknown URL returns 404; custom 404 page has a link home  |  status 404, 404 page heading 'Страница не найдена', link -> /index.html?lang=ru
+T12 PASS  Reduced motion: animations off, typing text shown in full at once  |  marquee animation 'none', role text 'Computer Science student'
+T13 PASS  Graceful failure: bad saved language falls back; without JavaScript a 3-language message is shown  |  bad value -> 'en', no-JS text: 'This website needs JavaScript to show its content in Kazakh,...'
+T14 PASS  UTF-8 and Kazakh letters (Қ, ғ, ұ, ү, ә, і) render correctly  |  charset UTF-8, headings {"kk": "Қызығушылықтар", "ru": "Увлечения", "en": "Activities"}
+T15 PASS  Pause animations button stops motion, is announced (aria-pressed) and remembered  |  'Остановить анимации': marquee 'scroll' -> 'none', aria-pressed true, kept on next page True
+
+15/15 passed  (http://localhost:8081)

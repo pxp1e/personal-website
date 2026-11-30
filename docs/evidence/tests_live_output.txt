@@ -1,0 +1,29 @@
+Live checks on https://mariya-ganibek.free.nf (30 Nov 2026, Chrome on macOS, run through Claude in Chrome)
+
+L1 Pages: index 200, education 200, projects 200, activities 200, contact 200            PASS
+L2 Unknown URL /nope.html -> 404 with custom page                                     PASS
+L3 HTTPS: page served over https; http://.../education.html redirects to https://      PASS
+L4 Assets: style.css 200, main.js 200, content-kk.js 200                               PASS
+L5 Language switch KK on live site: html lang=kk, translated title, kept on next page   PASS
+L6 Charset UTF-8; Kazakh headings render (Қызығушылықтар)                               PASS
+L7 axe-core 4.10.2 scan, 6 pages x 3 languages (18 runs):
+   index/kk,ru,en:      aria-prohibited-attr (serious, 1 node)      -> defect D1
+   activities/kk,ru,en: heading-order (moderate, 1 node)            -> defect D2
+   education, projects, contact, 404 (all languages): 0 violations
+   Result before fix: FAIL (2 defects)
+
+After fix (commits 454adaf + ce98aa1 deployed, 30 Nov 2026):
+L7 axe-core 4.10.2 re-scan, 6 pages x 3 languages (18 runs): 0 violations on all 18   PASS
+   D1 fixed: role text moved to sr-only span, typed span aria-hidden
+   D2 fixed: section labels are h2, timeline items h3
+L8 Pause animations button present on live site                                        PASS
+L9 404 page "Back to home" link resolves to /index.html?lang=en                        PASS
+Note: first re-scan showed old results because the browser cached the old HTML; ?v=1.1 query on CSS/JS added (ce98aa1) and the HTML re-requested with a unique query.
+L10 Cookies on live site (document.cookie): only "__test" set by InfinityFree; site sets none    PASS (privacy text corrected, D3)
+
+Final release check, commit 7d59535 (30 Nov 2026, 19:35 Almaty):
+L1 5 pages 200 (served HTML has asset version 1.2)       PASS
+L2 /nope-*.html -> 404                                   PASS
+L7 axe-core 4.10.2: 0 violations on 18 runs              PASS
+L10 cookies: only __test                                 PASS
+L11 Mobile on live site: 360 and 390 px, 5 pages x 3 languages (30 runs): no horizontal scroll, menu button shown   PASS

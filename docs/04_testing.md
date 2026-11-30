@@ -2,7 +2,7 @@
 
 ## 4.1 How tests were run
 - **Automated (T01-T15):** `tests/run_tests.py`, Playwright (Python) with headless Chromium against `python3 -m http.server 8081`. Command: `python3 tests/run_tests.py http://localhost:8081`. Output: `evidence/tests_local_output.txt`, `tests/results.json`.
-- **Live (L1-L10):** on https://mariya-ganibek.free.nf in Google Chrome on macOS, with checks run in the browser console (fetch status codes, axe-core 4.10.2 loaded from cdnjs into each page). Output: `evidence/tests_live_output.txt`.
+- **Live (L1-L11):** on https://mariya-ganibek.free.nf in Google Chrome on macOS, with checks run in the browser console (fetch status codes, axe-core 4.10.2 loaded from cdnjs into each page). Output: `evidence/tests_live_output.txt`.
 - **Manual (M1-M2):** user test with another person and owner review of translations, see 4.6.
 
 ## 4.2 Test results
@@ -33,10 +33,11 @@
 | L8 | Live: Pause animations button present | Live | PASS |
 | L9 | Live: 404 page link resolves to `/index.html?lang=en` | Live | PASS |
 | L10 | Live: cookies in browser are only the host's `__test` cookie | Live | PASS (privacy text corrected, D3) |
+| L11 | Live: 360 and 390 px, 5 pages x 3 languages: no horizontal scroll, menu button shown | Live | PASS |
 | M1 | Manual user test with another person (phone + another browser) | Manual | Pending, see 4.6 |
 | M2 | Owner review of Kazakh and Russian texts | Manual | Pending |
 
-Totals: 15/15 automated PASS, 10/10 live PASS after fixes.
+Totals: 15/15 automated PASS, 11/11 live PASS after fixes.
 
 ## 4.3 Requirements traceability
 | AC | Requirement | Design element | Code | Tests | Result |
@@ -44,7 +45,7 @@ Totals: 15/15 automated PASS, 10/10 live PASS after fixes.
 | AC-01 | FR-01, FR-03 | Sitemap, header nav | `header()`, `render.education`, content `education` | T01, T07, L1, M1 | PASS |
 | AC-02 | FR-06, FR-07 | DD-01, DD-04, sequence diagram | `pickLang()`, `apply()`, `.lang-btn` | T02, T04, T14, L5, L6 | PASS |
 | AC-03 | FR-06 | DD-04 | `storageSet()`, `withLang()` | T03, L5 | PASS |
-| AC-04 | NFR-01 | Mobile wireframes | CSS `@media (max-width: 800px)`, `.menu-btn` | T05, T06, M1 | PASS |
+| AC-04 | NFR-01 | Mobile wireframes | CSS `@media (max-width: 800px)`, `.menu-btn` | T05, T06, L11, M1 | PASS |
 | AC-05 | FR-08 | DD-02 | `validateContact()`, `wireForm()` | T08, M1 | PASS |
 | AC-06 | FR-08, NFR-05 | DD-02 | `maxlength="1000"`, `errTooLong`, `mailto:` | T09 | PASS |
 | AC-07 | NFR-03 | Skip link, heading structure | `.skip`, `h1`, `h2.section-label`, `sr-only` | T10, L7 | PASS |
