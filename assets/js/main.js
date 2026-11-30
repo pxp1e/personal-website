@@ -22,6 +22,7 @@
     return esc(s);
   }
   function storageGet() { try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; } }
+  function motionOff() { try { return localStorage.getItem("site-motion") === "off"; } catch (e) { return false; } }
   function storageSet(v) { try { localStorage.setItem(STORE_KEY, v); } catch (e) {} }
 
   function pickLang() {
@@ -33,7 +34,7 @@
     if (LANGS.indexOf(nav) >= 0) return nav;
     return DEFAULT_LANG;
   }
-  function withLang(href, lang) { return href + "?lang=" + lang; }
+  function withLang(href, lang) { return "/" + href + "?lang=" + lang; }
 
   function header(c, lang, page) {
     var links = PAGES.map(function (p) {
@@ -55,7 +56,8 @@
   }
   function footer(c, lang) {
     return '<footer class="site-footer"><div class="wrap footer-row"><p>' + esc(c.ui.footer) + "</p>" +
-      '<a href="' + withLang("contact.html", lang) + '#privacy">' + esc(c.ui.privacyLink) + "</a></div></footer>";
+      '<div class="footer-links"><button type="button" class="motion-btn" aria-pressed="' + (motionOff() ? "true" : "false") + '">' + esc(motionOff() ? c.ui.playMotion : c.ui.pauseMotion) + '</button>' +
+      '<a href="' + withLang("contact.html", lang) + '#privacy">' + esc(c.ui.privacyLink) + "</a></div></div></footer>";
   }
   function list(items, c, cls) {
     return '<ul class="' + (cls || "plain") + '">' + items.map(function (x) { return "<li>" + t(x, c) + "</li>"; }).join("") + "</ul>";
@@ -84,12 +86,13 @@
       var words = h.title.split(" ").map(function (w, k) { return '<span class="w" style="--i:' + k + '">' + esc(w) + "</span>"; }).join(" ");
       var marquee = h.marquee.concat(h.marquee).map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("");
       return '<section class="hero"><div class="orb" aria-hidden="true"></div><p class="kicker">' + t(h.kicker, c) + '</p><h1 aria-label="' + esc(h.title) + '"><span aria-hidden="true">' + words + "</span></h1>" +
-        '<p class="role" aria-label="' + esc(h.roles.join(", ")) + '"><span class="typed" aria-hidden="true" data-roles="' + esc(JSON.stringify(h.roles)) + '"></span><span class="caret" aria-hidden="true"></span></p>' +
+        '<p class="role"><span class="sr-only">' + esc(h.roles.join(", ")) + '</span><span class="typed" aria-hidden="true" data-roles="' + esc(JSON.stringify(h.roles)) + '"></span><span class="caret" aria-hidden="true"></span></p>' +
         '<p class="lead">' + t(h.lead, c) + "</p>" +
         '<div class="cta-row"><a class="cta" href="' + withLang("projects.html", lang) + '">' + esc(h.cta) + ' <span class="arr" aria-hidden="true">→</span></a>' +
         '<a class="cta ghost" href="' + withLang("contact.html", lang) + '">' + esc(c.ui.nav.contact) + "</a></div></section>" +
         '<div class="stats">' + h.stats.map(function (x, k) {
-          return '<div class="stat reveal" style="--d:' + (k * 90) + 'ms"><div class="n" data-count="' + x.n + '">' + x.n + '</div><div class="l">' + esc(x.label) + "</div></div>";
+          var n = x.key === "courses" ? c.education.courses.length : x.n;
+          return '<div class="stat reveal" style="--d:' + (k * 90) + 'ms"><div class="n" data-count="' + n + '">' + n + '</div><div class="l">' + esc(x.label) + "</div></div>";
         }).join("") + "</div>" +
         '<div class="marquee" aria-hidden="true"><div class="marquee-track">' + marquee + "</div></div>" +
         '<div class="grid-2">' +
@@ -125,11 +128,11 @@
     activities: function (c) {
       var a = c.activities;
       return '<h1 class="page-title reveal">' + esc(a.title) + "</h1>" +
-        '<p class="section-label reveal">' + esc(a.hobbiesTitle) + "</p>" +
+        '<h2 class="section-label reveal">' + esc(a.hobbiesTitle) + "</h2>" +
         '<div class="hobbies">' + a.hobbies.map(function (x, k) {
           return '<article class="hobby reveal" style="--d:' + (k * 90) + 'ms">' + (ICONS[x.icon] || "") + "<p>" + t(x.text, c) + "</p></article>";
         }).join("") + "</div>" +
-        '<p class="section-label reveal">' + esc(a.achievementsTitle) + "</p>" +
+        '<h2 class="section-label reveal">' + esc(a.achievementsTitle) + "</h2>" +
         '<ol class="timeline">' + a.achievements.map(function (x, k) {
           return '<li class="tl-item reveal" style="--d:' + (k * 120) + 'ms"><span class="tl-dot" aria-hidden="true"></span><p class="tl-when">' + t(x.when, c) +
             '</p><h3>' + t(x.title, c) + "</h3><p>" + t(x.text, c) + "</p></li>";
@@ -149,7 +152,7 @@
         '<form id="contact-form" novalidate>' +
         field("cf-name", "text", f.name, "name", 'autocomplete="name" maxlength="80"') +
         field("cf-email", "email", f.email, "email", 'autocomplete="email" maxlength="120"') +
-        '<div class="field"><label for="cf-message">' + esc(f.message) + '</label><textarea id="cf-message" name="message" rows="5" maxlength="1200" aria-describedby="cf-message-err"></textarea><p class="err" id="cf-message-err" aria-live="polite"></p></div>' +
+        '<div class="field"><label for="cf-message">' + esc(f.message) + '</label><textarea id="cf-message" name="message" rows="5" maxlength="1000" aria-describedby="cf-message-err"></textarea><p class="err" id="cf-message-err" aria-live="polite"></p></div>' +
         '<button type="submit" class="cta">' + esc(f.submit) + '</button><p class="form-status" role="status" aria-live="polite"></p></form></section>' +
         "</div>" +
         '<section id="privacy" class="block reveal"><h2>' + esc(k.privacyTitle) + "</h2>" + list(k.privacy, c, "dash") + "</section>";
@@ -228,19 +231,28 @@
       menuBtn.setAttribute("aria-expanded", open ? "false" : "true");
       nav.classList.toggle("open", !open);
     });
+    var mb = document.querySelector(".motion-btn");
+    document.documentElement.classList.toggle("motion-off", motionOff());
+    mb.addEventListener("click", function () {
+      var off = !motionOff();
+      try { localStorage.setItem("site-motion", off ? "off" : "on"); } catch (e) {}
+      apply(lang);
+      var again = document.querySelector(".motion-btn");
+      if (again) again.focus();
+    });
     wireForm(c);
     reveal();
     effects();
   }
 
-  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function isReduced() { return matchMedia("(prefers-reduced-motion: reduce)").matches || motionOff(); }
   var typingTimer = null;
   function effects() {
     var typed = document.querySelector(".typed");
     clearTimeout(typingTimer);
     if (typed) {
       var roles = JSON.parse(typed.getAttribute("data-roles"));
-      if (reduced) { typed.textContent = roles[0]; }
+      if (isReduced()) { typed.textContent = roles[0]; }
       else {
         var r = 0, ch = 0, del = false;
         (function tick() {
@@ -256,7 +268,7 @@
     }
     document.querySelectorAll("[data-count]").forEach(function (el) {
       var end = +el.getAttribute("data-count");
-      if (reduced) return;
+      if (isReduced()) return;
       var start = null;
       el.textContent = "0";
       function step(ts) {
@@ -284,7 +296,7 @@
 
   function reveal() {
     var items = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!("IntersectionObserver" in window) || isReduced()) {
       items.forEach(function (el) { el.classList.add("shown"); });
       return;
     }

@@ -17,8 +17,10 @@ window.SITE_CONTENT.en = {
     nav: { home: "Home", education: "Education", projects: "Projects", activities: "Activities", contact: "Contact" },
     langLabel: "Language",
     menu: "Menu",
-    footer: "Made by Mariya Ganibek with an AI coding assistant. No cookies, no tracking.",
+    footer: "Made by Mariya Ganibek with an AI coding assistant. No analytics, no tracking.",
     privacyLink: "Privacy",
+    pauseMotion: "Pause animations",
+    playMotion: "Play animations",
     todo: "to fill in"
   },
   home: {
@@ -26,7 +28,7 @@ window.SITE_CONTENT.en = {
     title: "Hi, I'm Mariya.",
     roles: ["Computer Science student", "future Go backend developer", "guitar and vocals in free time"],
     marquee: ["Go", "Backend", "DevOps", "Algorithms", "Guitar", "Vocals", "Books", "Nolan films", "KBTU"],
-    stats: [{ n: 3, label: "year at KBTU" }, { n: 3, label: "languages" }, { n: 6, label: "courses this term" }],
+    stats: [{ n: 3, label: "year at KBTU" }, { n: 3, label: "languages" }, { key: "courses", n: 6, label: "courses this term" }],
     lead: "I'm a third-year Computer Science and Software Engineering student at Kazakh-British Technical University. I like building small, useful software and checking that it really works.",
     nowTitle: "Now",
     now: [
@@ -145,7 +147,7 @@ window.SITE_CONTENT.en = {
     },
     privacyTitle: "Privacy statement",
     privacy: [
-      "This website has no cookies, analytics or trackers.",
+      "This website itself sets no cookies and has no analytics or trackers. The free host (InfinityFree) adds one technical security cookie (__test) to block bots.",
       "The contact form does not send data to any server. Your message goes only through your own e-mail app.",
       "Only your language choice is saved in your browser so the site remembers it.",
       "I do not publish my phone number, address, grades or documents here."
