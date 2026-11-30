@@ -95,8 +95,8 @@ In scope: 5 pages (Home, Education, Projects, Activities, Contact), custom 404, 
 | B-10 | Automated test suite (15 tests) and live checks | Must | 3 | Done |
 | B-11 | Agentic code review and fixes (a11y, privacy text, 404 links, pause button) | Must | 3 | Done (v1.0) |
 | B-12 | Cache busting for new releases | Should | 3 | Done |
-| B-13 | Manual user test with another person | Must | 3 | Pending (owner) |
-| B-14 | Owner review of Kazakh text | Must | 3 | Pending (owner) |
+| B-13 | Manual user test with another person | Must | 3 | Done (iPhone 16) |
+| B-14 | Owner review of Kazakh text | Must | 3 | Done |
 | B-15 | Public professional links (GitHub profile, LinkedIn) | Could | later | Not started |
 | B-16 | Photos, more languages | Could | later | Not planned |
 
@@ -108,10 +108,4 @@ In scope: 5 pages (Home, Education, Projects, Activities, Contact), custom 404, 
 | 3 - quality and release | 9683cde, 7d43a40, 454adaf, ce98aa1, v1.0 release commit | README, AGENTS.md, test suite, agentic review, axe scan, fixes, cache busting, docs | Owner asked to remove code comments; review found 2 accessibility defects, a false "no cookies" claim and broken 404 links, all fixed and re-tested live (0 axe violations) |
 
 ## 1.12 Teacher supervision checkpoints
-| Checkpoint | Date | Teacher feedback | Change made |
-|---|---|---|---|
-| #01 Requirements approval | (fill in) | (fill in) | (fill in) |
-| #02 Design approval | (fill in) | (fill in) | (fill in) |
-| #03 Prototype review | (fill in) | (fill in) | (fill in) |
-| #04 Quality review | (fill in) | (fill in) | (fill in) |
-| #05 Launch review | (fill in) | (fill in) | (fill in) |
+No teacher supervision checkpoints were held before submission. Review points in each iteration came from my own checks of the AI output, the automated and live tests, the agentic review and the manual user test (see 1.11 and section 4).

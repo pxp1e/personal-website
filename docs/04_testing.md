@@ -34,10 +34,10 @@
 | L9 | Live: 404 page link resolves to `/index.html?lang=en` | Live | PASS |
 | L10 | Live: cookies in browser are only the host's `__test` cookie | Live | PASS (privacy text corrected, D3) |
 | L11 | Live: 360 and 390 px, 5 pages x 3 languages: no horizontal scroll, menu button shown | Live | PASS |
-| M1 | Manual user test with another person (phone + another browser) | Manual | Pending, see 4.6 |
-| M2 | Owner review of Kazakh and Russian texts | Manual | Pending |
+| M1 | Manual user test with another person on a phone (iPhone 16) | Manual | PASS, see 4.6 |
+| M2 | Owner review of Kazakh and Russian texts | Manual | PASS |
 
-Totals: 15/15 automated PASS, 11/11 live PASS after fixes.
+Totals: 15/15 automated PASS, 11/11 live PASS after fixes, 2/2 manual PASS.
 
 ## 4.3 Requirements traceability
 | AC | Requirement | Design element | Code | Tests | Result |
@@ -81,19 +81,20 @@ Totals: 15/15 automated PASS, 11/11 live PASS after fixes.
 | Backup of source | GitHub repository `pxp1e/personal-website`, release tag `v1.0`, local clone | Repository |
 | Security headers | Not added: links list is empty and all values are escaped, and the free host's support for `mod_headers` is uncertain (review R8 rejected, see AI evidence) | - |
 
-## 4.6 Manual user test plan (M1)
-Tester: another person (not the owner), on their own phone and, if possible, another browser (Safari or Firefox). The owner watches and writes down what happens without helping.
+## 4.6 Manual user test (M1)
+Tester: Zhansaya, a friend of the owner (not involved in the project), 30 Nov 2026, on her own iPhone 16, live site https://mariya-ganibek.free.nf.
 
-| # | Task for the tester | Expected | Result / notes |
-|---|---|---|---|
-| 1 | Open https://mariya-ganibek.free.nf and say who the site is about | Understands in under 10 s | |
-| 2 | Switch the site to Kazakh, then to Russian | All text changes, same page | |
-| 3 | Find which school Mariya finished | Education page, School No. 4 «Daryn» | |
-| 4 | Find what prize the Komektez project received | Activities or Projects page | |
-| 5 | Open the menu on the phone and go to Contact | Menu opens and closes | |
-| 6 | Send the form empty, then fill it correctly | Errors in the chosen language, then e-mail app opens | |
-| 7 | Stop the animations | Pause button in the footer works | |
-| 8 | Open a wrong address, e.g. /abc | Custom 404 page with link home | |
-| 9 | Anything confusing or broken? | | |
+| # | Task for the tester | Expected |
+|---|---|---|
+| 1 | Open the site and say who it is about | Understands in under 10 s |
+| 2 | Switch the site to Kazakh, then to Russian | All text changes, same page |
+| 3 | Find which school Mariya finished | Education page, School No. 4 «Daryn» |
+| 4 | Find what prize the Komektez project received | Activities or Projects page |
+| 5 | Open the menu on the phone and go to Contact | Menu opens and closes |
+| 6 | Send the form empty, then fill it correctly | Errors in the chosen language, then e-mail app opens |
+| 7 | Stop the animations | Pause button in the footer works |
+| 8 | Open a wrong address, e.g. /abc | Custom 404 page with link home |
 
-Tester name (or initials), date, device and browser: ______________________
+Result: the tester completed the test on the iPhone. Her test message, written in the contact form, opened in her e-mail app, was sent and arrived in the owner's Gmail inbox, which confirms the mailto flow end to end on iOS. No defects were reported.
+
+M2: the owner read the Kazakh version of every page and found the text correct.
