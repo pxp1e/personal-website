@@ -1,5 +1,3 @@
-// Renders the shared layout and the page content from window.SITE_CONTENT.
-// Content lives in content-*.js, markup templates live here, styles in style.css.
 (function () {
   "use strict";
   var LANGS = ["kk", "ru", "en"];
@@ -13,20 +11,18 @@
     { id: "contact", href: "contact.html" }
   ];
 
-  // ---------- helpers ----------
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
   function isTodo(s) { return typeof s === "string" && s.indexOf("TODO") === 0; }
-  // Text node; unfinished content is marked so it is easy to find before launch.
   function t(s, c) {
     if (isTodo(s)) return '<span class="todo" title="' + esc(c.ui.todo) + '">' + esc(s.replace(/^TODO:\s*/, "")) + "</span>";
     return esc(s);
   }
   function storageGet() { try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; } }
-  function storageSet(v) { try { localStorage.setItem(STORE_KEY, v); } catch (e) { /* private mode: language still works via URL */ } }
+  function storageSet(v) { try { localStorage.setItem(STORE_KEY, v); } catch (e) {} }
 
   function pickLang() {
     var fromUrl = new URLSearchParams(location.search).get("lang");
@@ -39,7 +35,6 @@
   }
   function withLang(href, lang) { return href + "?lang=" + lang; }
 
-  // ---------- layout ----------
   function header(c, lang, page) {
     var links = PAGES.map(function (p) {
       var cur = p.id === page ? ' aria-current="page"' : "";
@@ -66,7 +61,6 @@
     return '<ul class="' + (cls || "plain") + '">' + items.map(function (x) { return "<li>" + t(x, c) + "</li>"; }).join("") + "</ul>";
   }
 
-  // ---------- animated hobby icons (inline SVG, animated in style.css) ----------
   var SVG = '<svg class="ico" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
   var ICONS = {
     guitar: SVG.replace('class="ico"', 'class="ico ico-guitar"') +
@@ -84,7 +78,6 @@
       '<path class="shadow" d="M26 62 h20"/></svg>'
   };
 
-  // ---------- pages ----------
   var render = {
     home: function (c, lang) {
       var h = c.home;
@@ -170,7 +163,6 @@
     return '<div class="field"><label for="' + id + '">' + esc(label) + '</label><input id="' + id + '" name="' + name + '" type="' + type + '" ' + extra + ' aria-describedby="' + id + '-err"><p class="err" id="' + id + '-err" aria-live="polite"></p></div>';
   }
 
-  // ---------- contact form (validation only, no server) ----------
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function validateContact(v) {
     var e = {};
@@ -181,7 +173,7 @@
     else if (m.length > 1000) e.message = "errTooLong";
     return e;
   }
-  window.SiteValidate = validateContact; // exposed for automated tests
+  window.SiteValidate = validateContact;
 
   function wireForm(c) {
     var form = document.getElementById("contact-form");
@@ -206,7 +198,6 @@
     });
   }
 
-  // ---------- boot ----------
   function apply(lang) {
     var c = window.SITE_CONTENT[lang];
     var page = document.body.getAttribute("data-page") || "home";
@@ -245,7 +236,6 @@
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var typingTimer = null;
   function effects() {
-    // typing roles in the hero
     var typed = document.querySelector(".typed");
     clearTimeout(typingTimer);
     if (typed) {
@@ -264,7 +254,6 @@
         })();
       }
     }
-    // count-up numbers
     document.querySelectorAll("[data-count]").forEach(function (el) {
       var end = +el.getAttribute("data-count");
       if (reduced) return;
@@ -278,7 +267,6 @@
       }
       requestAnimationFrame(step);
     });
-    // cursor spotlight on cards
     document.querySelectorAll(".block, .card, .project, .hobby").forEach(function (el) {
       el.addEventListener("pointermove", function (e) {
         var b = el.getBoundingClientRect();
@@ -287,7 +275,6 @@
       });
     });
   }
-  // reading progress bar
   window.addEventListener("scroll", function () {
     var bar = document.querySelector(".progress");
     if (!bar) return;

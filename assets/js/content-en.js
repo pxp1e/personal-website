@@ -1,4 +1,3 @@
-// English content. Strings that start with "TODO" are not filled yet and are highlighted on the page.
 window.SITE_CONTENT = window.SITE_CONTENT || {};
 window.SITE_CONTENT.en = {
   meta: {

@@ -1,4 +1,3 @@
-// Қазақша мазмұн. "TODO" деп басталатын жолдар әлі толтырылмаған, бетте белгіленіп тұрады.
 window.SITE_CONTENT = window.SITE_CONTENT || {};
 window.SITE_CONTENT.kk = {
   meta: {

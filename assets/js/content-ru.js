@@ -1,4 +1,3 @@
-// Русский контент. Строки, начинающиеся с "TODO", ещё не заполнены и подсвечиваются на странице.
 window.SITE_CONTENT = window.SITE_CONTENT || {};
 window.SITE_CONTENT.ru = {
   meta: {
